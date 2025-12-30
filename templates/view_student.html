@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.name }} - Student Result System{% endblock %}
+
+{% block content %}
+<div class="student-details">
+    <div class="header">
+        <h1>Student Result Card</h1>
+        <div class="action-buttons">
+            <a href="{{ url_for('add_result', student_id=student.id) }}" class="btn btn-success">Add Result</a>
+            {% if results %}
+            <a href="{{ url_for('download_pdf', student_id=student.id) }}" class="btn btn-primary">Download PDF</a>
+            {% endif %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <div class="student-info-card">
+        <h2>Student Information</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <strong>Name:</strong>
+                <span>{{ student.name }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Roll Number:</strong>
+                <span>{{ student.roll_number }}</span>
+            </div>
+            <div class="info-item">
+                <strong>Class:</strong>
+                <span>{{ student.class_name }}</span>
+            </div>
+        </div>
+    </div>
+    
+    {% if results %}
+    <div class="results-section">
+        <h2>Academic Results</h2>
+        <div class="table-container">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks Obtained</th>
+                        <th>Max Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.subject }}</td>
+                        <td>{{ result.marks_obtained }}</td>
+                        <td>{{ result.max_marks }}</td>
+                        <td>{{ "%.2f"|format(result.calculate_percentage()) }}%</td>
+                        <td><span class="grade-badge grade-{{ result.grade }}">{{ result.grade }}</span></td>
+                    </tr>
+                    {% endfor %}
+                    <tr class="total-row">
+                        <td><strong>Total</strong></td>
+                        <td><strong>{{ total_marks }}</strong></td>
+                        <td><strong>{{ total_max }}</strong></td>
+                        <td><strong>{{ "%.2f"|format(overall_percentage) }}%</strong></td>
+                        <td><span class="grade-badge grade-{{ overall_grade }}"><strong>{{ overall_grade }}</strong></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="result-summary">
+            {% if overall_percentage >= 50 %}
+            <div class="result-status pass">
+                <h3>✓ PASS</h3>
+                <p>Overall Grade: {{ overall_grade }}</p>
+            </div>
+            {% else %}
+            <div class="result-status fail">
+                <h3>✗ FAIL</h3>
+                <p>Overall Grade: {{ overall_grade }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No results added yet</h3>
+        <p>Click "Add Result" to add subject marks</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

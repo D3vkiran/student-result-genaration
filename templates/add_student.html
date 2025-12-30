@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student - Student Result System{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Add New Student</h1>
+    
+    <form method="POST" action="{{ url_for('add_student') }}" class="student-form">
+        <div class="form-group">
+            <label for="roll_number">Roll Number *</label>
+            <input type="text" id="roll_number" name="roll_number" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="name">Student Name *</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="class_name">Class *</label>
+            <input type="text" id="class_name" name="class_name" placeholder="e.g., 10th A, 12th Science" required>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Student</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
